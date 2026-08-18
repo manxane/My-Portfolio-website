@@ -427,63 +427,88 @@ nav .fa{
 }
 
 @media only screen and (max-width: 600px){
+    :root{ --nav-height: 64px; }
     #header{
         background-image: url(image/background-image5\ \(Phone\ Wallpaper\).png);
+        background-position: center;
+        background-size: cover;
     }
+    nav{ padding: 8px 5%; }
+    .logo{ width: 110px; }
     .header-text{
-        margin-top: 100px;
+        margin-top: 80px;
         font-size:16px;
-
+        padding: 0 10px;
+        text-align: center;
+        opacity: 1; /* ensure visible on small screens */
+        transform: none;
+        animation: none;
     }
     .header-text h1{
-        font-size: 30px;
+        font-size: 26px;
     }
     nav .fa{
         display: block;
-        font-size: 25px;
+        font-size: 24px;
+        color: #fff;
     }
     nav ul{
         background: #a15175;
         position: fixed;
-        top: var(--nav-height); /* open the mobile menu just below the fixed navbar */
+        top: var(--nav-height);
         right: -200px;
         width: 200px;
         height: calc(100vh - var(--nav-height));
         padding-top: 50px;
         z-index: 1001;
-        transition: right 0.5s;
+        transition: right 0.35s ease;
+        box-shadow: -2px 0 8px rgba(0,0,0,0.3);
     }
     nav ul li{
         display: block;
-        margin: 20px;
+        margin: 14px 18px;
     }
     nav ul .fa{
         position: absolute;
-        top: 25px;
-        left: 25px;
+        top: 18px;
+        left: 18px;
         cursor: pointer;
+        color: #fff;
     }
     .sub-tittle{
-        font-size: 40px;
-
+        font-size: 36px;
+        text-align: center;
     }
     .about-col-1, .about-col-2{
         flex-basis: 100%;
+        width: 100%;
     }
     .about-col-1{
-        margin-bottom: 30px;
+        margin-bottom: 20px;
     }
     .about-col-2{
-        font-size: 14px;
+        font-size: 15px;
+        padding: 0 8px;
     }
     .tab-links{
-        font-size: 16px;
-        margin-right: 20px;
+        font-size: 15px;
+        margin-right: 12px;
     }
+    .services-list, .work-list{
+        grid-template-columns: 1fr;
+        grid-gap: 18px;
+        padding: 0 8px;
+    }
+    .work img, .about-col-1 img{ width: 100%; height: auto; }
+    .tab-contents{ padding: 0 10px; }
     .contact-left, .contact-right{
         flex-basis: 100%;
+        padding: 0 8px;
     }
+    .container{ padding: 10px 6%; }
+    .particles{ display: none; }
     .copyright{
-        font-size: 15px;
+        font-size: 14px;
+        padding: 18px 0;
     }
 }

@@ -1,15 +1,10 @@
-MyPortfolio
+#MyPortfolio
 
 Personal portfolio website showcasing projects, skills and contact information.
 
-Overview
+#Overview
 - Simple HTML/CSS/JavaScript portfolio site featuring an animated header, typewriter intro, services, portfolio and contact sections.
-- Focused on Angular development and enterprise information management (OpenText) experience.
 
-Tech stack
-- HTML5, CSS3 (SCSS-ready), JavaScript
-- TypeScript & Angular (projects showcased in Portfolio)
-- Backend demos: Node.js / Django (examples in portfolio where applicable)
 
 How to run locally
 1. Open index.html in your browser (double-click or right-click -> Open with -> Browser).
