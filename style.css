@@ -522,8 +522,10 @@ nav .fa{
     :root{ --nav-height: 64px; }
     #header{
         background-image: url(image/background-image5\ \(Phone\ Wallpaper\).png);
-        background-position: center;
+        background-position: center top;
         background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
     }
     nav{
         padding: 8px 5%;
