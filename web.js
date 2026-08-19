@@ -19,12 +19,32 @@ function opentab(tabname){
 
 // Mobile side menu open/close
 var sidemenu = document.getElementById("sidemenu");
+var menuOpen = document.getElementById("menu-open");
+var menuClose = document.getElementById("menu-close");
+var skillsNav = document.querySelector('a[href="#skills"]');
+
+function restartSkillBounce(){
+    var skillItems = document.querySelectorAll(".skill-item");
+    skillItems.forEach(function(skillItem){
+        skillItem.style.animation = "none";
+        void skillItem.offsetWidth;
+        skillItem.style.animation = "";
+    });
+}
+
+if(skillsNav){
+    skillsNav.addEventListener("click", restartSkillBounce);
+}
 
 function openmenu(){
     if(sidemenu) sidemenu.style.right = "0";
+    if(menuOpen) menuOpen.style.display = "none";
+    if(menuClose) menuClose.style.display = "block";
 }
 function closemenu(){
     if(sidemenu) sidemenu.style.right = "-200px";
+    if(menuOpen) menuOpen.style.display = "block";
+    if(menuClose) menuClose.style.display = "none";
 }
 
 // Simple typewriter effect for the home title (fixed to avoid double-start/repeating characters)
@@ -34,6 +54,21 @@ document.addEventListener('DOMContentLoaded', function(){
     const typed2 = document.getElementById('typed2');
     const cursor = document.getElementById('typing-cursor');
     const headerText = document.querySelector('.header-text');
+    const aboutDescription = document.getElementById('about-description');
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    let formMessageTimer = null;
+
+    function showFormMessage(message, isError){
+        if(!formMessage) return;
+        if(formMessageTimer) clearTimeout(formMessageTimer);
+        formMessage.textContent = message;
+        formMessage.classList.toggle('error', isError);
+        formMessage.hidden = false;
+        formMessageTimer = setTimeout(function(){
+            formMessage.hidden = true;
+        }, 5000);
+    }
     const typingDelay = 60; // ms per character
     const betweenDelay = 700; // pause between lines
     const fallbackDelay = 900; // fallback if animationend doesn't fire
@@ -83,5 +118,50 @@ document.addEventListener('DOMContentLoaded', function(){
         fallbackTimer = setTimeout(function(){ if(!started) startTyping(); }, fallbackDelay + 50);
     } else {
         startTyping();
+    }
+
+    if(aboutDescription){
+        const originalMarkup = aboutDescription.innerHTML;
+        const tokens = originalMarkup.match(/<br\s*\/?>|[^<]/gi) || [];
+        let tokenIndex = 0;
+        aboutDescription.innerHTML = '';
+
+        const aboutInterval = setInterval(function(){
+            if(tokenIndex >= tokens.length){
+                clearInterval(aboutInterval);
+                return;
+            }
+            aboutDescription.insertAdjacentHTML('beforeend', tokens[tokenIndex]);
+            tokenIndex++;
+        }, 12);
+    }
+
+    if(contactForm){
+        contactForm.addEventListener('submit', async function(event){
+            event.preventDefault();
+
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            if(submitButton) submitButton.disabled = true;
+
+            try{
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { Accept: 'application/json' }
+                });
+                const result = await response.json();
+
+                if(!response.ok || !result.success){
+                    throw new Error('Unable to send the message');
+                }
+
+                contactForm.reset();
+                showFormMessage('Message submitted successfully!', false);
+            }catch(error){
+                showFormMessage('Unable to send the message. Please try again.', true);
+            }finally{
+                if(submitButton) submitButton.disabled = false;
+            }
+        });
     }
 });

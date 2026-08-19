@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,900;1,200;1,300;1,400;1,600;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 <body>
     <div id="header">
@@ -16,16 +17,17 @@
                 <ul id="sidemenu">
                     <li><a href="#header">Home</a></li>
                     <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <i class="fa fa-times" onclick="closemenu()"></i>
+                    <i id="menu-close" class="fa fa-times" onclick="closemenu()"></i>
                 </ul>
-                <i class="fa fa-bars" onclick="openmenu()"></i>
+                <i id="menu-open" class="fa fa-bars" onclick="openmenu()"></i>
             </nav>
             <div class="header-text">
-                <p>Software Engineer|Technical Consultant</p>
-                <h1><span id="typed1"></span><br><span id="typed2"></span><span class="typing-cursor" id="typing-cursor">|</span></h1>
+                <p>Software Developer</p>
+                <h3><span id="typed1"></span><br><span id="typed2"></span><span class="typing-cursor" id="typing-cursor">|</span></h3>
             </div>
         </div>
     </div>
@@ -38,36 +40,23 @@
                 </div>
                 <div class="about-col-2">
                     <h1 class="sub-tittle">About Me</h1>
-                    <p>I hold a Diploma in Computer Science and practical experience from university projects, work-integrated learning (WIL) and hackathons.
-                       <br><br>
-                       
-                       Currently, I work as a Junior EIM Consultant at Faranani DocTec (OpenText Platinum Partner), where I support and troubleshoot enterprise information management systems. My responsibilities include license installations, load balancer testing, documenting technical processes, and collaborating with IT teams on server investigations. This role has sharpened my technical problem‑solving skills and exposed me to enterprise‑scale environments.
-                       <br><br>
-                       
-                       To accelerate my transition into software development, I joined the Code4Impact program at Afree Connect, where I am being trained to build enterprise‑ready applications using Angular. I am actively developing a food‑ordering web application, focusing on front‑end design, RESTful API integration, and scalable architecture.
-                    
+                    <p id="about-description">I'm a Software Developer with a strong foundation in Computer Science and a professional background in Technical Consulting.<br><br>
+                        I bridge the gap between complex business logic and robust technical execution. While many developers focus solely on writing code, my consulting background means i look at software through a strategic lens, ensuring that every
+                        line of code aligns with business goals, user needs, and scalable architecture.<br><br>With a formal education in computer science theory and practical experience in full-stack web systems, i drive on solving complex problems. I am highly adaptable, collaborative, and energized by the challenge of translating high-level business requirements into clean, maintainable software blueprints.
+
                     </p>
 
                     <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('experience')">Experience</p>
+                        <p class="tab-links active-link" onclick="opentab('experience')">Experience</p>
                         <p class="tab-links" onclick="opentab('education')">Education</p>
                         <p class="tab-links" onclick="opentab('certificates')">Certificates</p>
                     </div>
-                    <div class="tab-contents active-tab" id="skills">
-                        <ul>
-                            <li><span>Languages</span><br>Java, Kotlin, Python (Django), JavaScript, TypeScript, HTML & CSS.</li>
-                            <li><span>Frontend</span><br>Angular (current), component-driven UI, responsive design and accessibility best practices.</li>
-                            <li><span>Content & EIM</span><br>OpenText Content Management and Intelligent Capture — configuration, administration and integrations (based on certificates and EIM role).</li>
-                            <li><span>Web & Frameworks</span><br>Django and modern JavaScript/TypeScript tooling; building frontend interfaces and integrating backend APIs.</li>
-                            <li><span>Development Practices</span><br>Version control (Git), unit testing basics, collaboration in agile teams and rapid prototyping (hackathons & projects).</li>
-                        </ul>
-                    </div>
+
                     <div class="tab-contents" id="experience">
                         <ul>
                             <li><span>EIM Technical Consultant — Faranani Doc Tec (2+ years)</span><br>Worked on enterprise information management solutions using OpenText: configuration, implementation support and integrations to meet client requirements.</li>
-                            <li><span>Software Engineer Trainee — AFREE CONNECT Code4Impact (Current)</span><br>Developing a food-ordering web application with Angular: front-end development, selecting frameworks and libraries, integrating REST APIs and designing data interactions.</li>
-                            <li><span>Academic & Hackathon Experience</span><br>Final-year group software project, WIL placement and participation in hackathons delivering rapid prototypes and feature-focused builds.</li>
+                            <li><span>Software Engineer Trainee — AFREE CONNECT(Code4Impact program)- Current</span><br>Building enterprise‑scale Angular applications.</li>
+                            <li><span>Academic & Hackathon Experience</span><br>Final-year group software project, WIL project and participation in hackathons delivering rapid prototypes and feature-focused builds.</li>
                         </ul>
                     </div>
                     <div class="tab-contents" id="education">
@@ -85,6 +74,46 @@
             </div>
         </div>
     </div>
+<!---------------------skills------------>
+    <div id="skills">
+        <div class="container">
+            <h1 class="sub-tittle">My Skills</h1>
+            <div class="skills-columns">
+                <div class="skills-column">
+                    <h2><i class="fa fa-code"></i> Stack Skills</h2>
+                    <div class="skills-list">
+                        <div class="skill-item"><i class="fa fa-html5"></i><span>HTML5 & CSS3</span></div>
+                        <div class="skill-item"><i class="fa fa-code"></i><span>JavaScript & TypeScript</span></div>
+                        <div class="skill-item"><i class="fa fa-laptop"></i><span>Angular</span></div>
+                        <div class="skill-item"><i class="fa fa-server"></i><span>Python & Django</span></div>
+                        <div class="skill-item"><i class="fa fa-database"></i><span>REST APIs & Databases</span></div>
+                        <div class="skill-item"><i class="fa fa-database"></i><span>MySQL</span></div>
+                        <div class="skill-item"><i class="fa fa-th-large"></i><span>Bootstrap</span></div>
+                        <div class="skill-item"><i class="fa fa-code"></i><span>jQuery</span></div>
+                        <div class="skill-item"><i class="fa fa-coffee"></i><span>Java</span></div>
+                        <div class="skill-item"><i class="fa fa-code"></i><span>Kotlin</span></div>
+                        <div class="skill-item"><i class="fa fa-git"></i><span>Git & Version Control</span></div>
+                    </div>
+                    <h3 class="skills-subtitle">Tools</h3>
+                    <div class="skills-list tools-list">
+                        <div class="skill-item"><i class="devicon-vscode-plain"></i><span>Visual Studio Code</span></div>
+                        <div class="skill-item"><i class="fa fa-android"></i><span>Android Studio</span></div>
+                    </div>
+                </div>
+                <div class="skills-column">
+                    <h2><i class="fa fa-users"></i> Soft Skills</h2>
+                    <div class="skills-list">
+                        <div class="skill-item"><i class="fa fa-comments"></i><span>Communication</span></div>
+                        <div class="skill-item"><i class="fa fa-users"></i><span>Team Collaboration</span></div>
+                        <div class="skill-item"><i class="fa fa-lightbulb-o"></i><span>Problem Solving</span></div>
+                        <div class="skill-item"><i class="fa fa-tasks"></i><span>Project Ownership</span></div>
+                        <div class="skill-item"><i class="fa fa-refresh"></i><span>Adaptability</span></div>
+                        <div class="skill-item"><i class="fa fa-search"></i><span>Attention to Detail</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!--------------servces----------->
     <div id="services">
         <div class="container">
@@ -92,8 +121,10 @@
             <div class="services-list">
               <div>
                 <i class="fa fa-code"></i>
-                <h2>Angular Frontend Development</h2>
-                <p>Build maintainable, component-driven Angular applications using TypeScript, Angular CLI, routing, forms and state management. Focus on responsive, accessible UI and performant user experiences.</p>
+                <h2>Full-Stack Web Development</h2>
+                <p>I build scalable, data-driven web applications from the ground up. Combining robust backend logic with modern. responsive user interfaces, i ensure seamless performance and clean code architecture across the entire stack.<br><br>
+                    <b>Core Technologies : </b>Python, Django, Angular,java,JavaScript,HTML5, CSS3
+                </p>
                 <a href="#portfolio">Learn more </a>
               </div>
               <div>
@@ -103,16 +134,18 @@
                 <a href="#portfolio">Learn more </a>
               </div>
               <div>
-                <i class="fa fa-file-text"></i>
-                <h2>EIM / OpenText Implementation</h2>
-                <p>Enterprise Information Management support and configuration using OpenText (Content Management & Intelligent Capture). I provide implementation, integration and operational support informed by my certificates and EIM experience.</p>
-                <a href="#contact">Request support</a>
+                <i class="fa fa-android"></i>
+                <h2>Native Android Development</h2>
+                <p>I build efficient, native applications for the Android ecosystem. I focus on creating smooth user experiences and leveraging native device capabilities.
+                    <br><br><b>Core Technologies: </b>Koltin, Android Studio, Android SDK.
+                </p>
+            
               </div>
               <div>
                 <i class="fa fa-paint-brush"></i>
-                <h2>UI/UX & Prototyping</h2>
-                <p>Rapid prototyping, responsive design and usability improvements — translating product requirements into intuitive interfaces and interactive mockups for validation and development.</p>
-                <a href="#portfolio">See examples</a>
+                <h2>Technical Consulting & Solution Architecture</h2>
+                <p>I bridge the gap between business objectives and technical execution. Drawing from my professional background in technical consulting. </p>
+        
               </div>
 
             </div>
@@ -126,37 +159,23 @@
         <h1 class="sub-title">My Projects</h1>
         <div class="work-list">
             <div class="work">
-                <img src="image/Pink-Minimalist-Pc-Wallpaper-cVdtE13.jpg">
+                <img src="image/Screenshot 2026-08-19 132254.png" alt="Boardroom Booking System homepage dashboard">
                 <div class="layer">
-                    <h3>Loading...</h3>
-                    <p>dhjdhfjhfjjjdhdjjfhdjfhhfjdhdhfjfhf.
-                        Download it from dhgf.
-                    </p>
-                    <a href="#"><i class="fa fa-external-link-square"></i></a>
+                    <h3>Boardroom-Booking System</h3>
+                    <p>Built a complete full-stack Django project  during my Work-Integrated Learning (WIL) utilizing Python and Django for backend logic,integrated with a MySQL database. Focused on managing boardroom bookings and scheduling. </p>
+                    <a href="https://github.com/manxane/Boardroom-Booking-System" target="_blank" rel="noopener noreferrer" aria-label="View Boardroom-Booking System on GitHub"><i class="fa fa-external-link-square"></i></a>
                 </div>
             </div>
             <div class="work">
-                <img src="image/Pink-Minimalist-Pc-Wallpaper-cVdtE13.jpg">
+                <img src="image/Screenshot code 2026-08-19 133841.png" class="bapedi-kitchen-image" alt="Bapedi-Kitchen Angular project">
                 <div class="layer">
-                    <h3>Loading...</h3>
-                    <p>dhjdhfjhfjjjdhdjjfhdjfhhfjdhdhfjfhf.
-                        Download it from dhgf.
-                    </p>
-                    <a href="#"><i class="fa fa-external-link-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="image/Pink-Minimalist-Pc-Wallpaper-cVdtE13.jpg">
-                <div class="layer">
-                    <h3>Loading...</h3>
-                    <p>dhjdhfjhfjjjdhdjjfhdjfhhfjdhdhfjfhf.
-                        Download it from dhgf.
-                    </p>
-                    <a href="#"><i class="fa fa-external-link-square"></i></a>
+                    <h3>Bapedi-Kitchen |Angular Project (In Active Development)</h3>
+                    <p>Building a Food-ordering system during the Code4Impact program.</p>
+                    <a href="https://github.com/manxane" aria-label="Ask about Bapedi-Kitchen"><i class="fa fa-info-circle"></i></a>
                 </div>
             </div>
         </div>
-        <a href="#" class="btn">See more</a>
+        <a href="https://github.com/manxane" target="_blank" rel="noopener noreferrer" class="btn">See more</a>
     </div>
 </div>
 <!-------------contact---------------->
@@ -176,13 +195,14 @@
                 <a href="document/Professional CV Resume updated.pdf" download class="btn btn2">Download CV</a>
             </div>
             <div class="contact-right">
-                <form action="https://api.web3forms.com/submit" method="POST">
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="926169ce-7494-47d8-b983-b08199c3290b">
                     <input type="text" name="Name" placeholder="Your Name" required>
                     <input type="email" name="Email" placeholder="Your Email" required>
                     <textarea name="Message" rows="7" placeholder="Your Message"></textarea>
                     <button type="submit" class="btn btn2">SUBMIT</button>
                 </form>
+                <div id="form-message" class="form-message" role="alert" aria-live="polite" hidden></div>
             </div>
         </div>
     </div>
